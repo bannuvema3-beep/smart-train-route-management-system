@@ -106,12 +106,17 @@ def search_trains():
 
 @app.get("/api/trains/<int:train_id>/route")
 def train_route(train_id):
+    route_id = request.args.get("route_id", type=int)
+    if "route_id" in request.args and (route_id is None or route_id <= 0):
+        return jsonify({"error": "invalid_route_id"}), 400
     sql = """SELECT rs.station_order, s.station_id, s.station_name, rs.distance_km
              FROM RouteStop rs JOIN Station s ON s.station_id = rs.station_id
              JOIN Route r ON r.route_id = rs.route_id
-             WHERE r.train_id = %s ORDER BY rs.station_order"""
+             WHERE r.train_id = %s AND r.route_id = COALESCE(
+                 %s, (SELECT MIN(route_id) FROM Route WHERE train_id = r.train_id)
+             ) ORDER BY rs.station_order"""
     try:
-        return jsonify({"train_id": train_id, "stops": fetch_all(sql, (train_id,))})
+        return jsonify({"train_id": train_id, "stops": fetch_all(sql, (train_id, route_id))})
     except Error:
         app.logger.exception("Route query failed")
         return jsonify({"error": "database_unavailable"}), 503

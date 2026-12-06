@@ -34,9 +34,12 @@ GET http://127.0.0.1:5000/api/health
 GET http://127.0.0.1:5000/api/stations
 GET http://127.0.0.1:5000/api/trains/search?source=Chennai%20Central&destination=Visakhapatnam
 GET http://127.0.0.1:5000/api/trains/1/route
+GET http://127.0.0.1:5000/api/trains/1/route?route_id=1
 GET http://127.0.0.1:5000/api/trains/1/status
 ```
 
 Admin endpoints require the ```X-Admin-Key``` header set to the local ```ADMIN_API_KEY``` value. ```POST /api/admin/routes``` accepts JSON with an existing ```train_id```, positive ```duration_minutes```, nonnegative ```fare_amount```, and at least two ordered stops. Each stop has a ```station_id``` and ```distance_km```. A train and all stations must already exist.
 
 The status endpoint reads the sample ```RunningStatus``` table. Connect an approved railway data provider before presenting its values as live status.
+
+See the [API reference](../docs/API.md) for response formats and error codes.

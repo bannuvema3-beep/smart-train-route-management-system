@@ -9,6 +9,7 @@ Software Engineering Project-Based Learning (PBL) project.
 - [API source](src/app.py): Flask API for station and train queries, status lookup, and admin station/route creation.
 - [Database schema and demo data](src/schema.sql): MySQL tables plus clearly labeled sample records.
 - [Run instructions](src/README.md): setup, configuration, and endpoint examples.
+- [API reference](docs/API.md): request formats, responses, and status codes.
 - [Python dependencies](requirements.txt).
 
 ## Project scope
