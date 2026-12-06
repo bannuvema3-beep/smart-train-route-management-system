@@ -1,6 +1,6 @@
 # Running the Flask API
 
-This project uses Python, Flask, and MySQL. The database script inserts clearly labeled demonstration records; train times, fares, and status are not live railway data.
+Start MySQL first, load the sample records, and then start Flask. You can try the API with the sample train and stations as soon as both services are running.
 
 ## 1. Install prerequisites
 
@@ -24,7 +24,7 @@ $env:ADMIN_API_KEY="replace-with-a-private-local-key"
 .\.venv\Scripts\python.exe src/app.py
 ```
 
-Keep the API key and database password private. Do not commit real credentials to GitHub. The app listens on ```http://127.0.0.1:5000```.
+Replace the password and key placeholders with values for your local setup. Keep those values out of Git. Flask listens on `http://127.0.0.1:5000`.
 
 ## 4. Try the endpoints
 
@@ -39,6 +39,6 @@ GET http://127.0.0.1:5000/api/trains/1/status
 
 Admin endpoints require the ```X-Admin-Key``` header set to the local ```ADMIN_API_KEY``` value. ```POST /api/admin/routes``` accepts JSON with an existing ```train_id```, positive ```duration_minutes```, nonnegative ```fare_amount```, and at least two ordered stops. Each stop has a ```station_id``` and ```distance_km```. A train and all stations must already exist.
 
-The status endpoint reads the sample ```RunningStatus``` table. Connect an approved railway data provider before presenting its values as live status.
+The status endpoint reads sample records from the `RunningStatus` table.
 
 See the [API reference](../docs/API.md) for response formats and error codes.

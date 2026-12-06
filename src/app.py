@@ -1,7 +1,4 @@
-"""Starter Flask API for the Smart Train Route Management System.
-
-Uses MySQL demo data only; no live railway feed is connected.
-"""
+"""Search train journeys and manage stations and routes in a local MySQL database."""
 import hmac
 import os
 from decimal import Decimal, InvalidOperation

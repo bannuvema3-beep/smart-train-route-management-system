@@ -1,6 +1,6 @@
 # Smart Train Route Management System
 
-Software Engineering Project-Based Learning (PBL) project.
+A Software Engineering PBL project for finding trains between two stations. The API lets you look up a train’s stops, compare journey times and fares, and see the latest status saved in the demo database.
 
 ## Repository contents
 
@@ -12,10 +12,10 @@ Software Engineering Project-Based Learning (PBL) project.
 - [API reference](docs/API.md): request formats, responses, and status codes.
 - [Python dependencies](requirements.txt).
 
-## Project scope
+## Try it locally
 
-The repository contains a Flask REST API and MySQL demo database. The API searches journeys on a single route, compares stored journey durations and fares, and shows stored train status when available. Administrators can create stations and routes. The report and slides describe the proposed frontend and map features. Booking, payment, seat reservation, and timetable management are outside the project scope.
+Follow the [setup guide](src/README.md) to start Flask and load the sample data into MySQL. Try searching from Chennai Central to Visakhapatnam. The sample database includes one train for that journey, the Demo Coastal Express.
 
-## Data notes
+## What the prototype covers
 
-The database contains demonstration records only. The API does not connect to a live railway data provider; configure an approved provider before describing status as live. The original Word documents were not edited.
+Search covers trips on a single route. Administrators can add stations and routes. Train times, fares, and status come from sample records. The report and slides describe the planned frontend and map features. Booking, payments, seat reservations, and timetable management are outside the project scope.

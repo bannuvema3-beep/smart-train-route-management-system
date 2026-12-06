@@ -2,6 +2,22 @@
 
 The Flask API defaults to `http://127.0.0.1:5000`. Follow the [setup instructions](../src/README.md) to load the MySQL demo data and start the server.
 
+## Try a sample journey
+
+Search for a train from Chennai Central to Visakhapatnam. The sample result shows the Demo Coastal Express, with a journey time of 720 minutes and a fare of 850.
+
+```powershell
+curl.exe 'http://127.0.0.1:5000/api/trains/search?source=Chennai%20Central&destination=Visakhapatnam'
+```
+
+The result includes a `train_id` and a `route_id`. Use both to see the stops for that exact route. With the sample records, both IDs are `1`.
+
+```powershell
+curl.exe 'http://127.0.0.1:5000/api/trains/1/route?route_id=1'
+```
+
+## Endpoints
+
 | Request | Successful response |
 | --- | --- |
 | `GET /api/health` | `200` with `status: "ok"` when the HTTP server is running. |
@@ -12,15 +28,17 @@ The Flask API defaults to `http://127.0.0.1:5000`. Follow the [setup instruction
 | `POST /api/admin/stations` | `201` with `station_id` and `station_name`. |
 | `POST /api/admin/routes` | `201` with `route_id`, `train_id`, and `stops_created`. |
 
-Both POST requests require `Content-Type: application/json` and an `X-Admin-Key` header matching the configured `ADMIN_API_KEY`.
+## Adding stations and routes
 
-Station request body
+Send both POST requests as JSON and set the `X-Admin-Key` header to your local `ADMIN_API_KEY`.
+
+To add a station, send a name and an optional location to `POST /api/admin/stations`.
 
 ```json
 {"station_name": "Market Street", "location": "Chennai"}
 ```
 
-Route request body
+To add a route, send an existing train ID and its stops to `POST /api/admin/routes`. The sample below uses stations from the demo database.
 
 ```json
 {
@@ -35,6 +53,8 @@ Route request body
 ```
 
 The route must reference an existing train and at least two distinct existing stations. Stops appear in the order supplied. Duration must be positive. Fare and distances must be nonnegative.
+
+## Error responses
 
 | Status | Condition |
 | --- | --- |

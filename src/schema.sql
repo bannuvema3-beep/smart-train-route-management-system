@@ -1,5 +1,5 @@
--- MySQL schema and clearly labeled demo data for the Smart Train Route API.
--- Run once in a local MySQL server: mysql -u root -p < src/schema.sql
+-- Load these tables and sample records into a local MySQL server.
+-- In the MySQL client, run SOURCE with the full path to src/schema.sql.
 CREATE DATABASE IF NOT EXISTS train_route_db;
 USE train_route_db;
 

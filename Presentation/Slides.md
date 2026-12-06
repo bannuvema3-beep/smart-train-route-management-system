@@ -37,8 +37,9 @@ Frontend: HTML, CSS, JavaScript. Backend: Python Flask. Database: MySQL. Map dis
 ## 8. Project modules
 Station management, route management, train search, route comparison, recommendations, running status, and administrator management.
 
-## 9. Proposed starter API
-`GET /api/stations`; `GET /api/trains/search`; `GET /api/trains/{trainId}/route`; `GET /api/trains/{trainId}/status`; `POST /api/admin/stations`; `POST /api/admin/routes`. These are project starter endpoints, not live railway services. The report does not define a best-overall scoring formula.
+## 9. What the API does
+
+Start with `GET /api/stations` to find station names. Use `GET /api/trains/search` to find a train, then open its route to see the stops or check its latest stored status. Administrators can add stations and routes. The [API reference](../docs/API.md) shows a sample journey and the requests for each endpoint.
 
 ## 10. Eight-week plan and risks
 Requirements (1 week), planning (1), modeling and design (1), construction (3), testing (1), deployment and documentation (1). Risks include incorrect station/route data, no live feed, comparison errors, data loss, and unauthorized administration.
