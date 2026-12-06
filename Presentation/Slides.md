@@ -2,7 +2,7 @@
 
 **Software Engineering Project-Based Learning**
 
-This 13-slide presentation outline is based on the supplied project report. An editable visual deck is available at [ChatGPT presentation workspace](https://chatgpt.com/space/page_19609ea73be481918da1cff2d19200ec).
+This 13-slide outline is based on the supplied project report. The editable PowerPoint deck is [Smart_Train_Route_Management_System.pptx](Smart_Train_Route_Management_System.pptx).
 
 ## 1. Smart Train Route Management System
 Train search, route comparison, and travel information.
