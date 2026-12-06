@@ -4,9 +4,9 @@ Software Engineering Project-Based Learning (PBL) project.
 
 ## Repository contents
 
-- [`Project-Documentation/`](Project-Documentation/README.md): links to the unchanged Word report, cover page, and certificate originals. The originals still need to be added here as `.docx` files for a complete repository copy.
-- [`Presentation/`](Presentation/Slides.md): 13-slide presentation outline and link to the editable slide deck.
-- [`src/app.py`](src/app.py): Flask API starter based on the report scope.
+- [`Project-Documentation/`](Project-Documentation/README.md): the original report, cover page, and certificate as unchanged Word files.
+- [`Presentation/`](Presentation/Slides.md): the PowerPoint presentation and its slide outline.
+- [`src/app.py`](src/app.py): a Flask API starter based on the project report.
 
 ## Project scope
 
@@ -14,8 +14,6 @@ The proposed system helps passengers search train routes, compare journey durati
 
 ## Data and API notes
 
-The starter API does not connect to a live railway feed. Use clearly labeled sample data until an approved data source is configured. See the source code for routes and configuration.
+The starter API does not connect to a live railway feed. Use clearly labeled sample data until an approved data source is configured.
 
-## Status
-
-This repository is a starter implementation. The report, cover, and certificate have been left unchanged; their original `.docx` files have not yet been uploaded here.
+The original Word documents and project presentation are included in their folders. The Word files were not edited.
