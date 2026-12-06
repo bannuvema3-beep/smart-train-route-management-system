@@ -8,21 +8,20 @@ Install Python 3.10+ and MySQL 8+. Start the MySQL server, then open a terminal 
 
 ## 2. Create the database
 
-Open MySQL Workbench, open ```src/schema.sql```, and execute the script. Or open the MySQL command line and run ```SOURCE C:/path/to/your/repository/src/schema.sql;``` (replace the path with your actual repository path).
+Open `src/schema.sql` in MySQL Workbench and execute the script. You can also run `SOURCE C:/path/to/your/repository/src/schema.sql;` in the MySQL client after substituting your repository path.
 
 ## 3. Install and configure the API (Windows PowerShell)
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:DB_HOST="127.0.0.1"
 $env:DB_PORT="3306"
 $env:DB_USER="root"
 $env:DB_PASSWORD="your-local-mysql-password"
 $env:DB_NAME="train_route_db"
 $env:ADMIN_API_KEY="replace-with-a-private-local-key"
-python src/app.py
+.\.venv\Scripts\python.exe src/app.py
 ```
 
 Keep the API key and database password private. Do not commit real credentials to GitHub. The app listens on ```http://127.0.0.1:5000```.

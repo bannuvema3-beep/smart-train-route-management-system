@@ -4,8 +4,8 @@ Software Engineering Project-Based Learning (PBL) project.
 
 ## Repository contents
 
-- [Project-Documentation](Project-Documentation/README.md): original report, cover page, and certificate as unchanged Word files.
-- [Presentation](Presentation/Slides.md): PowerPoint presentation and slide outline.
+- [Project report, cover page, and certificate](Project-Documentation/README.md)
+- [PowerPoint presentation](Presentation/Smart_Train_Route_Management_System.pptx) and [slide outline](Presentation/Slides.md)
 - [API source](src/app.py): Flask API for station and train queries, status lookup, and admin station/route creation.
 - [Database schema and demo data](src/schema.sql): MySQL tables plus clearly labeled sample records.
 - [Run instructions](src/README.md): setup, configuration, and endpoint examples.
@@ -14,7 +14,7 @@ Software Engineering Project-Based Learning (PBL) project.
 
 ## Project scope
 
-The proposed system helps passengers search train routes, compare journey duration and fare, and view train status when status data is available. Administrators can maintain station and route information. Booking, payment, seat reservation, and timetable management are outside the documented scope.
+The repository contains a Flask REST API and MySQL demo database. The API searches journeys on a single route, compares stored journey durations and fares, and shows stored train status when available. Administrators can create stations and routes. The report and slides describe the proposed frontend and map features. Booking, payment, seat reservation, and timetable management are outside the project scope.
 
 ## Data notes
 
